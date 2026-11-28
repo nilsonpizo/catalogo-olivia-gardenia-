@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeria de Cumpleaños - Olivia Gardenia</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:ital,wght@0,600;3,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="header">
+<div class="logo-container">
+<a href="./index.html" class="logo-shape" title="Volver al Inicio">
+<img src="logo.png" alt="Logo" class="logo-img">
+</a>
+<div class="branding">
+<h1>Olivia Gardenia</h1>
+<p class="eslogan">Hazlo grande, hazlo único, hazlo con Olivia Gardenia</p>
+</div>
+</div>
+<nav class="nav">
+<a href="./index.html">Inicio</a>
+<a href="./index.html#galeria">Galerías</a>
+<a href="#contacto">Contacto</a>
+<div class="nav-socials">
+<a href="https://www.instagram.com/olivia.gardenia_/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a href="https://www.facebook.com/search/top?q=Olivia%20Gardenia" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+<a href="https://www.tiktok.com/@olivia.gardenia7" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+</div>
+</nav>
+</header>
+
+<section class="galeria-section">
+<h2>Galeria de Cumpleaños</h2>
+<p class="galeria-intro">Fiestas llenas de alegría, decoración temática y detalles únicos para celebrar la vida.</p>
+
+<div class="grid-galeria" id="gridGaleria">
+  <!-- Carga automática e infinita -->
+</div>
+</section>
+
+<section class="social-section" id="contacto">
+<h3>Síguenos en Redes Sociales</h3>
+<p>Descubre más contenido exclusivo y fotos de nuestros eventos en vivo.</p>
+<div class="social-buttons">
+<a href="https://www.instagram.com/olivia.gardenia_/" target="_blank" class="btn-social btn-social-instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
+<a href="https://www.facebook.com/search/top?q=Olivia%20Gardenia" target="_blank" class="btn-social btn-social-facebook"><i class="fa-brands fa-facebook"></i> Facebook</a>
+<a href="https://www.tiktok.com/@olivia.gardenia7" target="_blank" class="btn-social btn-social-tiktok"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+</div>
+</section>
+
+<footer class="footer">
+<div class="footer-links">
+<a href="#">Política de Privacidad</a>
+<a href="#">Términos y Condiciones</a>
+</div>
+<p>&copy; 2024 OLIVIA GARDENIA</p>
+<p class="designed">Diseñado pensando en tu felicidad.</p>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const gridGaleria = document.getElementById('gridGaleria');
+    const MAX_INTENTOS = 60; // Límite máximo a escanear en la carpeta
+
+    // Lista amplia y variada con textos únicos para cada una de las 60 fotos posibles
+    const opcionesTextos = [
+      { title: "Montaje General de Salón", desc: "Decoración integral de salón con arcos de globos y paneles temáticos a medida." },
+      { title: "Detalle de Centro de Mesa", desc: "Arreglo decorativo con elementos diseñados exclusivamente para las mesas principales." },
+      { title: "Estación de Dulces y Postres", desc: "Mesa auxiliar decorada con repostería fina a juego con la temática de la fiesta." },
+      { title: "Decoración con Arcos Orgánicos", desc: "Estructuras detalladas de globos en tonos degradados para realzar los espacios." },
+      { title: "Ambientación y Luces", desc: "Iluminación ambiental y elementos visuales para destacar la zona de celebración." },
+      { title: "Zona de Regalos y Sorpresas", desc: "Espacio exclusivo adaptado para recibir a los invitados y los detalles especiales." },
+      { title: "Detalles de Letreros y Personajes", desc: "Elementos gráficos personalizados y figuras decorativas distribuidas en el salón." },
+      { title: "Vista Panorámica del Evento", desc: "Perspectiva completa del salón decorado con todos los elementos listos." },
+      { title: "Escenografía Temática", desc: "Fondo fotográfico adaptado con mobiliario y figuras a escala para el festejo." },
+      { title: "Cierre de Montaje y Espacio Festivo", desc: "Área final ambientada con detalles exclusivos para la comodidad de los asistentes." },
+      { title: "Arreglos Florales de Alta Gama", desc: "Composiciones de flores seleccionadas para dar un toque sofisticado al ambiente." },
+      { title: "Mesa Principal Glam", desc: "Diseño central imponente con luces LED y estructuras elegantes." },
+      { title: "Backdrop Fotográfico Personalizado", desc: "Panel principal diseñado a medida con gráficas y temática exclusiva." },
+      { title: "Decoración de Entrada Triunfal", desc: "Primer impacto visual para los invitados con arcos y detalles memorables." },
+      { title: "Mobiliario y Estilos a Medida", desc: "Sillas, mesas y cilindros decorativos acomodados en perfecta armonía." },
+      { title: "Detalles de Iluminación Cálida", desc: "Luces de acento para resaltar la belleza de cada rincón decorado." },
+      { title: "Rincones Mágicos de Celebración", desc: "Espacios íntimos decorados con ternura y dedicación absoluta." },
+      { title: "Composición de Globos Metálicos", desc: "Acabados brillantes y texturas modernas para darle vida a la fiesta." },
+      { title: "Ambientación Exclusiva Olivia Gardenia", desc: "Sello distintivo de calidad y diseño único en cada elemento." },
+      { title: "Zona de Recuerdos y Fotografías", desc: "Área diseñada para capturar los mejores momentos junto al cumpleañero." },
+      { title: "Ornamentación de Espacios Abiertos", desc: "Armonización visual adaptada a la arquitectura del lugar del evento." },
+      { title: "Detalles que Enamoran", desc: "Pequeños elementos decorativos que marcan una gran diferencia en la fiesta." },
+      { title: "Estructura de Paneles Decorativos", desc: "Soportes gráficos y visuales para crear profundidad y elegancia." },
+      { title: "Armonía de Colores y Texturas", desc: "Combinación perfecta de elementos visuales para una estética impecable." },
+      { title: "Zona de Recreación y Estilo", desc: "Espacios alegres pensados para el disfrute total de los invitados." },
+      { title: "Diseño de Vanguardia en Fiestas", desc: "Tendencias modernas aplicadas a la decoración de cumpleaños." },
+      { title: "Detalles Florales y Botánicos", desc: "Follaje y flores naturales que aportan frescura y distinción." },
+      { title: "Montaje de Estaciones Especiales", desc: "Áreas temáticas distribuidas estratégicamente por todo el salón." },
+      { title: "Iluminación Escénica Profesional", desc: "Efectos lumínicos para transformar por completo la atmósfera del lugar." },
+      { title: "Experiencia Visual Única", desc: "Conjunto armónico de decoración, color y alegría para celebrar." },
+      { title: "Decoración Festiva de Lujo", desc: "Acabados de alta categoría para eventos memorables." },
+      { title: "Detalles Temáticos a Escala", desc: "Figuras y elementos decorativos fieles a la temática elegida." },
+      { title: "Ambiente Acogedor y Elegante", desc: "Espacios diseñados para que cada invitado se sienta especial." },
+      { title: "Montaje Estético de Vanguardia", desc: "Innovación y buen gusto en la distribución de cada elemento." },
+      { title: "Accesorios y Ornamentos Finos", desc: "Complementos decorativos seleccionados con el más alto estándar." },
+      { title: "Diseño Integral de Celebración", desc: "Coordinación perfecta entre mobiliario, flores y colores." },
+      { title: "Escenarios Listos para Celebrar", desc: "Preparativos finales que garantizan un resultado perfecto." },
+      { title: "Belleza en Cada Rincón", desc: "Cuidado absoluto de los detalles visuales de la fiesta." },
+      { title: "Estilo Único en Decoración", desc: "Propuestas creativas que superan las expectativas del cliente." },
+      { title: "Armonía Decorativa Completa", desc: "Equilibrio visual en cada metro cuadrado del salón." },
+      { title: "Instalación de Arcos y Estructuras", desc: "Soporte técnico y estético para una decoración firme y hermosa." },
+      { title: "Toques Especiales de Celebración", desc: "Elementos sutiles que llenan de magia el ambiente festivo." },
+      { title: "Diseño de Espacios Memorables", desc: "Creación de escenarios idóneos para la fotografía y el recuerdo." },
+      { title: "Ambiente Festivo Sofisticado", desc: "Alegría y distinción combinadas en una sola decoración." },
+      { title: "Detalles Personalizados de Autor", desc: "Trabajo artesanal y diseño exclusivo para tu evento." },
+      { title: "Composición Visual Armoniosa", desc: "Distribución equilibrada de formas, colores y luces." },
+      { title: "Montaje Exclusivo de Alta Calidad", desc: "Garantía de elegancia y excelencia en cada detalle." },
+      { title: "Espacios Llenos de Vida y Color", desc: "Ambientes diseñados para contagiar alegría a todos los asistentes." },
+      { title: "Escenografía para el Recuerdo", desc: "Fondos y estructuras ideales para las fotos del festejo." },
+      { title: "Presentación Impecable de Salón", desc: "El resultado perfecto de un trabajo hecho con pasión." },
+      { title: "Decoración Inspiradora y Actual", desc: "Las mejores tendencias en diseño de eventos sociales." },
+      { title: "Detalles que Marcan Tendencia", desc: "Innovación constante en la estética de nuestras celebraciones." },
+      { title: "Ambiente Festivo Inigualable", desc: "La combinación perfecta de elementos para una fiesta de éxito." },
+      { title: "Creaciones Únicas para Celebrar", desc: "Diseños irrepetibles adaptados a la personalidad de cada cliente." },
+      { title: "Magia y Color en el Salón", desc: "Transformación total de espacios ordinarios en lugares extraordinarios." },
+      { title: "Estética y Confort Visual", desc: "Espacios bellos a la vista y agradables para compartir." },
+      { title: "Montaje Profesional Detallado", desc: "Ejecución impecable de cada elemento decorativo planeado." },
+      { title: "Celebraciones que Dejan huella", desc: "Eventos diseñados para perdurar en la memoria de todos." },
+      { title: "Arte y Diseño en Decoración", desc: "Pasión reflejada en cada arreglo y montaje de la fiesta." },
+      { title: "Cierre de Celebración Exclusiva", desc: "Momentos mágicos capturados en una decoración sin igual." }
+    ];
+
+    // 1. Cargar fotos subidas por el usuario vía formulario
+    const saved = localStorage.getItem('og_catalog');
+    const dynamicProducts = saved ? JSON.parse(saved) : [];
+    const productosSeccion = dynamicProducts.filter(p => p.category === 'Cumpleaños');
+
+    productosSeccion.forEach(product => {
+      const wsMessage = encodeURIComponent(`Hola, me interesa obtener información sobre: ${product.title}`);
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.id = product.id;
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.title}">
+        <div class="card-body">
+          <h3>${product.title}</h3>
+          <p>${product.description}</p>
+          <div style="display: flex; gap: 8px; margin-top: 15px;">
+            <a href="https://wa.me/?text=${wsMessage}" target="_blank" class="btn-card" style="text-align: center; flex: 1; text-decoration: none;">WhatsApp</a>
+            <button onclick="deleteProduct(${product.id})" style="background-color: #ff4d4d; color: white; border: none; padding: 6px 10px; border-radius: 20px; cursor: pointer; font-size: 0.85rem;">Eliminar</button>
+          </div>
+        </div>
+      `;
+      gridGaleria.appendChild(card);
+    });
+
+    // 2. Cargar fotos locales de la carpeta asignando textos absolutamente únicos (hasta 60 fotos distintas)
+    for (let i = 1; i <= MAX_INTENTOS; i++) {
+      const numFormatted = i < 10 ? `0${i}` : `${i}`;
+      const fileNameJpg = `cumpleanos-${numFormatted}.jpg`;
+      const fileNamePng = `cumpleanos-${numFormatted}.png`;
+      
+      // Cada foto tomará una posición exacta de la lista, asegurando que ninguna se repita entre la 1 y la 60
+      const textoAsignado = opcionesTextos[i - 1];
+
+      const imgTest = new Image();
+      imgTest.src = fileNameJpg;
+      imgTest.onload = function() {
+        agregarTarjeta(fileNameJpg, textoAsignado.title, textoAsignado.desc);
+      };
+      imgTest.onerror = function() {
+        const imgTestPng = new Image();
+        imgTestPng.src = fileNamePng;
+        imgTestPng.onload = function() {
+          agregarTarjeta(fileNamePng, textoAsignado.title, textoAsignado.desc);
+        };
+      };
+    }
+
+    function agregarTarjeta(imgSrc, title, desc) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${imgSrc}" alt="${title}">
+        <div class="card-body">
+          <h3>${title}</h3>
+          <p>${desc}</p>
+        </div>
+      `;
+      gridGaleria.appendChild(card);
+    }
+  });
+
+  function deleteProduct(id) {
+    if (confirm('¿Deseas eliminar este producto de la galería?')) {
+      let products = JSON.parse(localStorage.getItem('og_catalog') || '[]');
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem('og_catalog', JSON.stringify(products));
+      location.reload();
+    }
+  }
+</script>
+
+</body>
+</html>
+
